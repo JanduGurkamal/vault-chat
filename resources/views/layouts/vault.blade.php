@@ -10,10 +10,11 @@
     @stack('scripts')
 </head>
 <body class="vault-app antialiased">
-    <div class="relative z-10 flex flex-col min-h-dvh max-w-lg mx-auto">
+    <div class="relative z-10 flex flex-col min-h-dvh max-w-lg mx-auto @if(request()->routeIs('chat.show')) h-dvh overflow-hidden @endif">
         @yield('content')
 
         @auth
+        @unless(request()->routeIs('chat.show'))
         <nav class="vault-glass fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto rounded-t-3xl">
             <div class="flex justify-around py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
                 <a href="{{ route('chat.index') }}" class="vault-nav-item {{ request()->routeIs('chat.index') ? 'active' : '' }}">
@@ -34,6 +35,7 @@
                 </a>
             </div>
         </nav>
+        @endunless
         @endauth
     </div>
 </body>

@@ -19,13 +19,19 @@ class MessageController extends Controller
     {
         Gate::authorize('view', $conversation);
 
-        $messages = $conversation->messages()
+        $query = $conversation->messages()
             ->with('sender:id,vault_id,display_name,name,avatar_path')
             ->where(function ($q) {
                 $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
-            })
+            });
+
+        if ($request->filled('after')) {
+            $query->where('id', '>', (int) $request->input('after'));
+        }
+
+        $messages = $query
             ->orderBy('created_at')
-            ->limit(100)
+            ->limit($request->filled('after') ? 50 : 100)
             ->get()
             ->map(fn (Message $m) => $this->formatMessage($m));
 

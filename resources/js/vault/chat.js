@@ -17,6 +17,8 @@ export function initChat(config) {
 
     let theirKey = otherUserPublicKey ? JSON.parse(otherUserPublicKey) : null;
     const messages = new Map();
+    let lastMessageId = 0;
+    let pollTimer = null;
 
     async function loadTheirKey() {
         if (theirKey) return theirKey;
@@ -30,10 +32,19 @@ export function initChat(config) {
         disappearToggle.classList.toggle('active', !disappearPanel?.classList.contains('hidden'));
     });
 
+    function trackMessageId(id) {
+        lastMessageId = Math.max(lastMessageId, id);
+    }
+
     async function renderMessage(msg) {
+        if (messages.has(msg.id)) {
+            return;
+        }
+
         const isSent = msg.sender_id === currentUserId;
         const el = document.createElement('div');
         el.className = `vault-message-bubble ${isSent ? 'sent' : 'received'}`;
+        el.dataset.messageId = String(msg.id);
 
         const key = await loadTheirKey();
 
@@ -88,6 +99,7 @@ export function initChat(config) {
         messagesEl.appendChild(el);
         messagesEl.scrollTop = messagesEl.scrollHeight;
         messages.set(msg.id, el);
+        trackMessageId(msg.id);
     }
 
     function formatDisappear(seconds) {
@@ -96,22 +108,54 @@ export function initChat(config) {
         return `${seconds}s`;
     }
 
-    async function fetchMessages() {
-        const { data } = await window.axios.get(`/api/conversations/${conversationId}/messages`);
-        messagesEl.innerHTML = '';
-        for (const msg of data.messages) {
+    async function ingestMessages(list) {
+        for (const msg of list) {
             await renderMessage(msg);
         }
     }
 
-    if (window.Echo) {
+    async function fetchMessages() {
+        const { data } = await window.axios.get(`/api/conversations/${conversationId}/messages`);
+        messagesEl.innerHTML = '';
+        messages.clear();
+        lastMessageId = 0;
+        await ingestMessages(data.messages);
+    }
+
+    async function pollNewMessages() {
+        if (!lastMessageId) return;
+
+        try {
+            const { data } = await window.axios.get(
+                `/api/conversations/${conversationId}/messages?after=${lastMessageId}`
+            );
+            if (data.messages?.length) {
+                await ingestMessages(data.messages);
+            }
+        } catch {
+            // Polling is a fallback when WebSockets are unavailable
+        }
+    }
+
+    function startPolling() {
+        if (pollTimer) return;
+        pollTimer = window.setInterval(pollNewMessages, 4000);
+    }
+
+    function subscribeToEcho() {
+        if (!window.Echo) return;
+
         window.Echo.private(`conversation.${conversationId}`)
-            .listen('.message.sent', (e) => {
-                if (e.message.sender_id !== currentUserId) {
-                    renderMessage(e.message);
+            .listen('.message.sent', async (e) => {
+                const msg = e.message;
+                if (msg.sender_id !== currentUserId) {
+                    await renderMessage(msg);
                 }
             });
     }
+
+    subscribeToEcho();
+    startPolling();
 
     formEl?.addEventListener('submit', async (e) => {
         e.preventDefault();

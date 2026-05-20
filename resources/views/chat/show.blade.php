@@ -1,25 +1,25 @@
 @extends('layouts.vault', ['title' => 'Chat — @'.$otherUser?->vault_id])
 
 @section('content')
-<header class="vault-glass sticky top-0 z-40 px-4 py-4 flex items-center gap-3">
-    <a href="{{ route('chat.index') }}" class="text-[var(--vault-muted)]">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
-    </a>
-    <a href="{{ route('profile.show', $otherUser->vault_id) }}" class="flex items-center gap-3 flex-1 min-w-0">
-        <div class="w-10 h-10 rounded-full bg-[var(--vault-elevated)] flex items-center justify-center vault-display vault-gold-text shrink-0">
-            {{ strtoupper(substr($otherUser->vault_id, 0, 1)) }}
-        </div>
-        <div class="min-w-0">
-            <p class="font-medium truncate">{{ $otherUser->display_name ?? $otherUser->name }}</p>
-            <p class="text-xs text-[var(--vault-muted)] truncate"><span>@</span>{{ $otherUser->vault_id }}</p>
-        </div>
-    </a>
-</header>
+<div class="vault-chat-screen">
+    <header class="vault-glass shrink-0 px-4 py-4 flex items-center gap-3 border-b border-[var(--vault-border)]">
+        <a href="{{ route('chat.index') }}" class="text-[var(--vault-muted)] hover:text-[var(--vault-gold)]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="{{ route('profile.show', $otherUser->vault_id) }}" class="flex items-center gap-3 flex-1 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-[var(--vault-elevated)] flex items-center justify-center vault-display vault-gold-text shrink-0">
+                {{ strtoupper(substr($otherUser->vault_id, 0, 1)) }}
+            </div>
+            <div class="min-w-0">
+                <p class="font-medium truncate">{{ $otherUser->display_name ?? $otherUser->name }}</p>
+                <p class="text-xs text-[var(--vault-muted)] truncate"><span>@</span>{{ $otherUser->vault_id }}</p>
+            </div>
+        </a>
+    </header>
 
-<main class="flex-1 flex flex-col px-4 pb-32 pt-4 overflow-hidden">
-    <div id="messages" class="flex-1 overflow-y-auto space-y-3 min-h-0"></div>
+    <div id="messages" class="vault-chat-messages flex-1 overflow-y-auto px-4 py-4 space-y-3"></div>
 
-    <form id="chat-form" class="vault-glass fixed bottom-20 left-0 right-0 max-w-lg mx-auto rounded-2xl p-3 mx-4 z-40">
+    <form id="chat-form" class="vault-chat-composer vault-glass shrink-0 border-t border-[var(--vault-border)] p-3">
         <div id="disappear-panel" class="hidden mb-2 pb-2 border-b border-[var(--vault-border)]">
             <p class="text-xs text-[var(--vault-muted)] mb-2">Disappearing message</p>
             <select id="disappear-select" class="vault-input text-sm w-full">
@@ -45,7 +45,7 @@
             <button type="submit" class="vault-btn vault-btn-primary px-4 py-3 shrink-0">Send</button>
         </div>
     </form>
-</main>
+</div>
 
 <script>
 window.VAULT_CHAT_CONFIG = {

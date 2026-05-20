@@ -37,7 +37,9 @@ class MessageSent implements ShouldBroadcastNow
                 'type' => $this->message->type,
                 'ciphertext' => $this->message->ciphertext,
                 'iv' => $this->message->iv,
-                'media_path' => $this->message->media_path,
+                'media_url' => $this->message->media_path
+                    ? route('messages.media', $this->message)
+                    : null,
                 'media_mime' => $this->message->media_mime,
                 'file_name' => $this->message->file_name,
                 'disappear_seconds' => $this->message->disappear_seconds,

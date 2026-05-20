@@ -1,0 +1,279 @@
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+:root {
+    --vault-bg: #050505;
+    --vault-surface: #0f0f10;
+    --vault-elevated: #161618;
+    --vault-border: rgba(255, 255, 255, 0.08);
+    --vault-gold: #c9a962;
+    --vault-gold-soft: rgba(201, 169, 98, 0.15);
+    --vault-text: #f5f5f7;
+    --vault-muted: #8e8e93;
+    --vault-accent: #2997ff;
+    --vault-danger: #ff453a;
+    --vault-radius: 1.25rem;
+    --vault-font-display: 'Cormorant Garamond', Georgia, serif;
+    --vault-font-body: 'Inter', system-ui, sans-serif;
+}
+
+html.lenis, html.lenis body {
+    height: auto;
+}
+
+.vault-app {
+    font-family: var(--vault-font-body);
+    background: var(--vault-bg);
+    color: var(--vault-text);
+    min-height: 100dvh;
+}
+
+.vault-app::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201, 169, 98, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(41, 151, 255, 0.06), transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.vault-glass {
+    background: rgba(15, 15, 16, 0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--vault-border);
+}
+
+.vault-display {
+    font-family: var(--vault-font-display);
+    letter-spacing: 0.02em;
+}
+
+.vault-gold-text {
+    color: var(--vault-gold);
+}
+
+.vault-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vault-btn-primary {
+    background: linear-gradient(135deg, #d4b87a 0%, var(--vault-gold) 50%, #a8893f 100%);
+    color: #0a0a0a;
+    box-shadow: 0 8px 32px rgba(201, 169, 98, 0.25);
+}
+
+.vault-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 40px rgba(201, 169, 98, 0.35);
+}
+
+.vault-btn-ghost {
+    background: transparent;
+    border: 1px solid var(--vault-border);
+    color: var(--vault-text);
+}
+
+.vault-btn-ghost:hover {
+    border-color: var(--vault-gold);
+    background: var(--vault-gold-soft);
+}
+
+.vault-input {
+    width: 100%;
+    min-width: 0;
+    background: var(--vault-elevated);
+    border: 1px solid var(--vault-border);
+    border-radius: 0.875rem;
+    padding: 0.875rem 1rem;
+    color: var(--vault-text);
+    font-size: 0.9375rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vault-input:focus {
+    outline: none;
+    border-color: rgba(201, 169, 98, 0.5);
+    box-shadow: 0 0 0 3px var(--vault-gold-soft);
+}
+
+/* Single bordered field with inline prefix/icons (no placeholder overlap) */
+.vault-input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    background: var(--vault-elevated);
+    border: 1px solid var(--vault-border);
+    border-radius: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vault-input-group:focus-within {
+    border-color: rgba(201, 169, 98, 0.5);
+    box-shadow: 0 0 0 3px var(--vault-gold-soft);
+}
+
+.vault-input-group input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 0.375rem 0.25rem;
+    color: var(--vault-text);
+    font-size: 0.9375rem;
+    outline: none;
+}
+
+.vault-input-group input::placeholder {
+    color: var(--vault-muted);
+    opacity: 0.85;
+}
+
+.vault-input-group__affix {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    color: var(--vault-muted);
+}
+
+.vault-input-group__affix--btn {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.vault-input-group__affix--btn:hover {
+    color: var(--vault-gold);
+}
+
+.vault-input-group__prefix-text {
+    flex-shrink: 0;
+    padding-left: 0.25rem;
+    color: var(--vault-gold);
+    font-weight: 500;
+    user-select: none;
+}
+
+#disappear-toggle.active {
+    color: var(--vault-gold);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.vault-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    color: var(--vault-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+}
+
+.vault-nav-item.active,
+.vault-nav-item:hover {
+    color: var(--vault-gold);
+}
+
+.vault-message-bubble {
+    max-width: 78%;
+    padding: 0.75rem 1rem;
+    border-radius: 1.125rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.vault-message-bubble.sent {
+    margin-left: auto;
+    background: linear-gradient(135deg, rgba(201, 169, 98, 0.25), rgba(201, 169, 98, 0.12));
+    border: 1px solid rgba(201, 169, 98, 0.2);
+}
+
+.vault-message-bubble.received {
+    background: var(--vault-elevated);
+    border: 1px solid var(--vault-border);
+}
+
+.vault-snap-ring {
+    background: conic-gradient(from 0deg, var(--vault-gold), var(--vault-accent), var(--vault-gold));
+    padding: 3px;
+    border-radius: 50%;
+}
+
+.vault-fade-in {
+    animation: vaultFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+}
+
+.vault-settings-card {
+    background: rgba(15, 15, 16, 0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--vault-border);
+    border-radius: var(--vault-radius);
+    padding: 1.5rem;
+}
+
+.vault-settings-danger {
+    border-color: rgba(255, 69, 58, 0.25);
+}
+
+.vault-settings-heading {
+    font-family: var(--vault-font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.25rem;
+}
+
+.vault-settings-sub {
+    font-size: 0.875rem;
+    color: var(--vault-muted);
+    margin-bottom: 1.25rem;
+}
+
+.vault-label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--vault-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.vault-field-error {
+    font-size: 0.8125rem;
+    color: var(--vault-danger);
+    margin-top: 0.375rem;
+}
+
+@keyframes vaultFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
